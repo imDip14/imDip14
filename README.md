@@ -31,22 +31,7 @@ I'm a tech support professional at Themeum, working with WordPress products and 
 <img src="assets/card-rentmate.svg" width="100%" alt="RentMate — Rental Management Platform: Developed a full-stack rental management platform using Django, enabling landlords and tenants to manage properties, payments, and maintenance requests." />
 <img src="assets/card-togglepilot.svg" width="100%" alt="TogglePilot — WordPress Plugin Manager: Built a custom WordPress admin-bar interface for instantly activating and deactivating extensions." />
 <img src="assets/card-wp-support-monitor.svg" width="100%" alt="WP Support Monitor — WordPress Support Forum Tracker: Built a Chrome Extension (Manifest V3) to monitor WordPress.org support forums in real time." />
-## Stack
 
-### Currently learning
-
-**Programming**<br>
-<img src="https://skillicons.dev/icons?i=js&theme=dark&perline=8" alt="JavaScript" /><br>
-JavaScript
-
-**Frontend**<br>
-<img src="https://skillicons.dev/icons?i=react,nextjs&theme=dark&perline=8" alt="React, Next.js" /><br>
-React, Next.js
-
-## Currently learning
-
-- **Web Development:** REACT, NEXTJS, HTML, PHP, PYTHON, CSS, JavaScript
-- **Exploring:** Backend Engineering, AI/ML, Cybersecurity, Automation & Robotics
 
 ## Activity
 

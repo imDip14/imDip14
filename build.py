@@ -314,11 +314,6 @@ def readme(c):
 {chr(10).join(project(p) for p in c["projects"])}
 
 
-{stack(c)}
-## Currently learning
-
-{learn}
-
 ## Activity
 
 {img("assets/generated/stats.svg", "GitHub statistics: commits, pull requests, issues, repositories, streaks and languages")}

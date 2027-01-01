@@ -276,13 +276,22 @@ def project(p):
     url = repo or demo
     return f'<a href="{escape(url)}">{img_tag}</a>' if url else img_tag
 
+def site_icon(name):
+    art = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">'
+           '<rect width="256" height="256" rx="60" fill="#242938"/>'
+           '<g fill="none" stroke="#22D3EE" stroke-width="14"><circle cx="128" cy="128" r="80"/>'
+           '<ellipse cx="128" cy="128" rx="36" ry="80"/><path d="M48 128H208"/></g></svg>')
+    path = ASSETS / f"icon-{name.lower()}.svg"
+    path.write_text(art)
+    return f'<img src="{path.as_posix()}" width="40" alt="{name}" />'
+
 def connect(c):
     out = []
     for k, v in c["links"].items():
         if v:
             url = "mailto:" + v if k == "Email" and not v.startswith("mailto:") else v
             icon = {"LinkedIn": "linkedin", "Email": "gmail"}.get(k)
-            out.append(f'<a href="{escape(url)}">' + (f'<img src="https://skillicons.dev/icons?i={icon}" width="40" alt="{k}" />' if icon else f"<b>{k}</b>") + "</a>")
+            out.append(f'<a href="{escape(url)}">' + (f'<img src="https://skillicons.dev/icons?i={icon}" width="40" alt="{k}" />' if icon else site_icon(k)) + "</a>")
         else:
             out.append(f"[{k}]")
     return '<p align="center">\n' + "\n&nbsp;&nbsp;\n".join(out) + "\n</p>"

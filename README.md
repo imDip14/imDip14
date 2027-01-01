@@ -5,7 +5,7 @@
 &nbsp;&nbsp;
 <a href="mailto:saha.dipofficial171@gmail.com"><img src="https://skillicons.dev/icons?i=gmail" width="40" alt="Email" /></a>
 &nbsp;&nbsp;
-<a href="https://dipsaha.vercel.app/"><b>Portfolio</b></a>
+<a href="https://dipsaha.vercel.app/"><img src="assets/icon-portfolio.svg" width="40" alt="Portfolio" /></a>
 </p>
 
 <p align="center"><a href="#featured-projects">Projects</a> &nbsp;|&nbsp; <a href="#stack">Stack</a> &nbsp;|&nbsp; <a href="#activity">Activity</a> &nbsp;|&nbsp; <a href="#connect">Connect</a></p>
@@ -57,5 +57,5 @@ Have a problem worth solving or a project to build together? Say hello.
 &nbsp;&nbsp;
 <a href="mailto:saha.dipofficial171@gmail.com"><img src="https://skillicons.dev/icons?i=gmail" width="40" alt="Email" /></a>
 &nbsp;&nbsp;
-<a href="https://dipsaha.vercel.app/"><b>Portfolio</b></a>
+<a href="https://dipsaha.vercel.app/"><img src="assets/icon-portfolio.svg" width="40" alt="Portfolio" /></a>
 </p>

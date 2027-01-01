@@ -28,38 +28,50 @@ I'm a tech support professional at Themeum, working with WordPress products and 
 
 ## Featured projects
 
-> ### RentMate — Rental Management Platform
-> - Developed a full-stack rental management platform using Django, enabling landlords and tenants to manage properties, payments, and maintenance requests.
+<details>
+<summary><b>RentMate — Rental Management Platform</b> &nbsp;<sub>Completed</sub></summary>
+<br>
+
+- Developed a full-stack rental management platform using Django, enabling landlords and tenants to manage properties, payments, and maintenance requests.
 - Implemented property listing and search functionality with OpenStreetMap API integration for location-based discovery.
 - Built tenant and landlord dashboards backed by MySQL for everyday property management workflows.
 - Designed automated rent tracking, invoicing, and maintenance request workflows to streamline landlord-tenant operations.
->
-> **Built with:** Django · Tailwind CSS · MySQL · OpenStreetMap API<br>
-> **Status:** Completed
->
-> _Repository link to be added_
 
-> ### TogglePilot — WordPress Plugin Manager
-> - Built a custom WordPress admin-bar interface for instantly activating and deactivating extensions.
+`Django` `Tailwind CSS` `MySQL` `OpenStreetMap API`
+
+
+
+</details>
+
+<details>
+<summary><b>TogglePilot — WordPress Plugin Manager</b> &nbsp;<sub>Completed</sub></summary>
+<br>
+
+- Built a custom WordPress admin-bar interface for instantly activating and deactivating extensions.
 - Implemented real-time AJAX-based extension switching without requiring users to visit the Plugins page.
 - Developed a Troubleshooting Mode that temporarily disables selected extensions and restores their exact previous state.
 - Designed client-side search and grouping to quickly locate active and inactive extensions.
->
-> **Built with:** WordPress · PHP · JavaScript · AJAX · WordPress REST/Admin APIs · CSS<br>
-> **Status:** Completed
->
-> _Repository link to be added_
 
-> ### WP Support Monitor — WordPress Support Forum Tracker
-> - Built a Chrome Extension (Manifest V3) to monitor WordPress.org support forums in real time.
+`WordPress` `PHP` `JavaScript` `AJAX` `WordPress REST/Admin APIs` `CSS`
+
+
+
+</details>
+
+<details>
+<summary><b>WP Support Monitor — WordPress Support Forum Tracker</b> &nbsp;<sub>Completed</sub></summary>
+<br>
+
+- Built a Chrome Extension (Manifest V3) to monitor WordPress.org support forums in real time.
 - Implemented smart detection of pending support requests and customer replies awaiting agent response.
 - Designed a duplicate-free notification system using the Chrome Alarms and Notifications APIs.
 - Maintained a live support queue with unread tracking using persistent local storage and badge counters.
->
-> **Built with:** JavaScript · Chrome Extensions · Manifest V3 · Chrome Alarms API · Chrome Notifications API<br>
-> **Status:** Completed
->
-> _Repository link to be added_
+
+`JavaScript` `Chrome Extensions` `Manifest V3` `Chrome Alarms API` `Chrome Notifications API`
+
+
+
+</details>
 
 ## Stack
 

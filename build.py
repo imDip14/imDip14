@@ -247,9 +247,24 @@ def stack(c):
 
 def project(p):
     name, desc, tech, repo, demo, status = p
-    links = " · ".join(f"[{l}]({u})" for l, u in (("Repository", repo), ("Live demo", demo)) if u) or "_Repository link to be added_"
-    return f"> ### {name}\n> {desc}\n>\n> **Built with:** {tech}<br>\n> **Status:** {status}\n>\n> {links}\n"
+    bullets = "\n".join("- " + line.strip().lstrip("-• ")
+                        for line in desc.splitlines() if line.strip())
+    chips = " ".join(f"`{t.strip()}`"
+                     for t in tech.replace("·", ",").split(",") if t.strip())
+    links = " · ".join(f"[{label}]({url})"
+                       for label, url in (("View code", repo), ("Live demo", demo)) if url)
+    return f"""<details>
+<summary><b>{escape(name)}</b> &nbsp;<sub>{escape(status)}</sub></summary>
+<br>
 
+{bullets}
+
+{chips}
+
+{links}
+
+</details>
+"""
 def connect(c):
     out = []
     for k, v in c["links"].items():

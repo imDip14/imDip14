@@ -64,7 +64,7 @@ HTML5, CSS3
 ### Recent public activity
 
 <!--ACTIVITY:START-->
-_Appears after the first workflow run._
+_No recent public activity._
 <!--ACTIVITY:END-->
 
 ## Connect

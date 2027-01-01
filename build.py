@@ -312,7 +312,7 @@ def readme(c):
 ## Featured projects
 
 {chr(10).join(project(p) for p in c["projects"])}
-## Stack
+
 
 {stack(c)}
 ## Currently learning

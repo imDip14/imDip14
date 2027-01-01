@@ -1,0 +1,295 @@
+#!/usr/bin/env python3
+"""Edit CONFIG, then run `python build.py` to rebuild README.md and the SVGs."""
+from pathlib import Path
+from html import escape
+
+
+CONFIG = {
+    "name": "DIP SAHA",
+
+    "role": "Associate Specialist, Tech Support",
+    "identity": "Problem Solver | Aspiring Software Engineer",
+
+    "tagline": "Debugging problems. Building solutions. Always evolving.",
+
+    "typing": [
+        "Solving real-world technical problems",
+        "Exploring full-stack development",
+        "Learning C++ and problem solving",
+        "Building meaningful software",
+        "Exploring AI and emerging technologies"
+    ],
+
+    "intro": (
+        "I'm a tech support professional at Themeum, working with "
+        "WordPress products and solving real-world technical challenges. "
+        "My experience in troubleshooting, debugging and understanding "
+        "complex software issues has shaped my interest in software "
+        "engineering. I'm currently expanding my programming skills and "
+        "working towards becoming a well-rounded software developer. "
+        "I believe in understanding problems deeply, writing clean code "
+        "and continuously learning."
+    ),
+
+    "about": {
+        "Current role": "Associate Specialist, Tech Support @ Themeum",
+        "Background": "Technical Support, WordPress & Plugin Troubleshooting",
+        "Experience": "Technical support and software problem solving",
+        "Interests": (
+            "Software Engineering, Backend Development, "
+            "AI/ML, Cybersecurity, Automation & Robotics"
+        ),
+        "Learning now": "C++ Fundamentals, Web Development & Programming",
+        "Goal": (
+            "Become a strong software engineer and contribute "
+            "to meaningful real-world technology"
+        ),
+        "Specialization": (
+            "Technical Troubleshooting, Debugging & Problem Solving"
+        )
+    },
+
+    # Keep these empty until you can confidently demonstrate
+    # professional proficiency in the technologies.
+    "proficient": [
+    ],
+
+    "learning": [
+        "cpp",
+        "html",
+        "css",
+        "js"
+    ],
+
+    "learning_notes": {
+        "Studying": "C++ Fundamentals & Programming Logic",
+        "Web Development": "HTML, CSS, JavaScript → React",
+        "Next Steps": "Python, Data Structures & Algorithms",
+        "Exploring": (
+            "Backend Engineering, AI/ML, Cybersecurity, "
+            "Automation & Robotics"
+        )
+    },
+
+    # Add actual repository URLs when your projects are published.
+    # Avoid presenting planned projects as completed projects.
+    "projects": [],
+
+    "links": {
+        "LinkedIn": "",
+        "Email": "",
+        "Portfolio": "",
+        "Website": "",
+        "Other": ""
+    }
+}
+
+
+TOOLBOX = [
+    "cpp",
+    "html",
+    "css",
+    "js",
+    "ts",
+    "py",
+    "php",
+    "react",
+    "tailwind",
+    "nextjs",
+    "nodejs",
+    "express",
+    "postgres",
+    "mysql",
+    "mongodb",
+    "prisma",
+    "git",
+    "github",
+    "vscode",
+    "postman",
+    "linux",
+    "docker"
+]
+
+NAMES = dict(zip(
+    TOOLBOX,
+    [
+        "C++",
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "TypeScript",
+        "Python",
+        "PHP",
+        "React",
+        "Tailwind CSS",
+        "Next.js",
+        "Node.js",
+        "Express.js",
+        "PostgreSQL",
+        "MySQL",
+        "MongoDB",
+        "Prisma ORM",
+        "Git",
+        "GitHub",
+        "VS Code",
+        "Postman",
+        "Linux",
+        "Docker"
+    ]
+))
+
+GROUPS = [
+    ("Programming", "cpp js ts py php"),
+    ("Frontend", "html css react tailwind nextjs"),
+    ("Backend", "nodejs express php"),
+    ("Database", "postgres mysql mongodb prisma"),
+    ("Developer Tools", "git github vscode postman linux docker")
+]
+
+MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
+SANS = "-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
+ASSETS = Path("assets"); GEN = ASSETS / "generated"
+
+def svg(h, body, label, css=""):
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 {h}" role="img" aria-label="{escape(label)}">
+<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" x2="720"><stop stop-color="#3B82F6"/><stop offset=".55" stop-color="#8B5CF6"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs>
+<style>text{{font-family:{SANS};fill:#E6EDF7}}.m{{font-family:{MONO};font-size:20px}}.d{{fill:#8B96AD}}.c{{fill:#22D3EE}}{css}
+@media(prefers-reduced-motion:reduce){{*{{animation:none!important}}.alt{{display:none}}}}</style>
+<rect width="720" height="{h}" rx="18" fill="#0B1020"/>{body}</svg>'''
+
+def hero(c):
+    size = min(60, int(1100 / max(len(c["name"]), 1)))
+    # signature: a noisy signal (the problem) settles into a clean wave (the fix)
+    trace = ("M0 340 L30 340 L42 305 L55 378 L68 318 L80 362 L96 292 L110 384 L126 322 L142 356 L158 316 L176 352 L194 330 L215 340"
+             " C250 340 260 310 295 310 S340 370 380 370 S425 318 465 318 S510 356 550 356 S595 330 635 330 S690 340 720 340")
+    n = len(c["typing"]); total = n * 4
+    typed = "".join(f'<g class="t{" alt" if i else ""}" style="animation-delay:{i*4}s"><text class="m c" x="40" y="246">&gt; {escape(t)}<tspan class="k">_</tspan></text></g>' for i, t in enumerate(c["typing"]))
+    on = 100 / n
+    css = (f".t{{opacity:0;animation:t {total}s infinite}}@keyframes t{{0%{{opacity:1;clip-path:inset(0 100% 0 0)}}{on*.4:.1f}%{{clip-path:inset(0 0 0 0)}}{on-.1:.1f}%{{opacity:1}}{on:.1f}%,100%{{opacity:0}}}}"
+           ".k{animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}"
+           ".w{stroke-dasharray:1;animation:w 6s ease-in-out infinite}@keyframes w{0%{stroke-dashoffset:1}55%,100%{stroke-dashoffset:0}}"
+           "@media(prefers-reduced-motion:reduce){.t{opacity:1}}")
+    body = (f'<text x="40" y="58" font-size="24" class="d">Hey there! I\'m</text>'
+            f'<text x="38" y="120" font-size="{size}" font-weight="800">{escape(c["name"])}</text>'
+            f'<text x="40" y="158" font-size="23">{escape(c["role"])}</text>'
+            f'<text x="40" y="188" font-size="21" class="d">{escape(c["identity"])}</text>{typed}'
+            f'<path d="{trace}" fill="none" stroke="#26304A" stroke-width="3"/>'
+            f'<path class="w" pathLength="1" d="{trace}" fill="none" stroke="url(#g)" stroke-width="4" stroke-linejoin="round"/>'
+            f'<text x="360" y="414" text-anchor="middle" font-size="24" font-weight="600">{escape(c["tagline"])}</text>')
+    return svg(440, body, f'{c["name"]}, {c["role"]}, {c["identity"]}. {c["tagline"]}', css)
+
+TERM = [("c","> initializing developer profile..."),("c","> loading skills..."),("c","> exploring new technologies..."),("c","> status: always learning"),
+ ("","$ whoami"),("d","Developer & Problem Solver"),("","$ current_focus"),("d","Building projects and learning new technologies"),
+ ("","$ interests"),("d","Web Development, Backend Engineering,"),("d","AI, Automation, and Open Source"),
+ ("","$ mission"),("d","Build meaningful things through technology.")]
+
+def terminal():
+    body = '<circle cx="28" cy="26" r="7" fill="#3B82F6"/><circle cx="50" cy="26" r="7" fill="#8B5CF6"/><circle cx="72" cy="26" r="7" fill="#22D3EE"/><path d="M0 50H720" stroke="#26304A"/>'
+    y = 88
+    for i, (k, t) in enumerate(TERM):
+        if i and t.startswith("$"): y += 10
+        body += f'<text class="m l {k}" style="animation-delay:{i*.35:.2f}s" x="28" y="{y}">{escape(t)}</text>'
+        y += 30
+    body += f'<rect class="k" x="28" y="{y-14}" width="11" height="20" fill="#22D3EE"/>'
+    css = ".l{animation:in .2s both}@keyframes in{from{opacity:0}}.k{animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}"
+    return svg(y + 28, body, "Terminal. " + " ".join(t for _, t in TERM), css)
+
+def waiting(text):
+    return svg(120, f'<text class="m d" x="360" y="66" text-anchor="middle">{text}</text>', text)
+
+def icons(ids):
+    return f'<img src="https://skillicons.dev/icons?i={",".join(ids)}&theme=dark&perline=8" alt="{", ".join(NAMES.get(i, i) for i in ids)}" />'
+
+def stack(c):
+    chosen = [("Proficient", c["proficient"]), ("Currently learning", c["learning"])]
+    out = []
+    if not (c["proficient"] or c["learning"]):
+        out.append("<!-- Sort these into proficient / learning in build.py -->\n_Toolbox awaiting sorting into proficient and learning._\n")
+        chosen = [(g, ids.split()) for g, ids in GROUPS]
+        return "\n".join(out + [f"**{g}**<br>\n{icons(i)}<br>\n{' · '.join(NAMES[x] for x in i)}{' · REST APIs' if g=='Backend' else ''}\n" for g, i in chosen])
+    for label, ids in chosen:
+        if not ids: continue
+        out.append(f"### {label}\n")
+        for g, members in GROUPS:
+            hit = [x for x in members.split() if x in ids]
+            if hit: out.append(f"**{g}**<br>\n{icons(hit)}<br>\n{', '.join(NAMES[x] for x in hit)}\n")
+    return "\n".join(out)
+
+def project(p):
+    name, desc, tech, repo, demo, status = p
+    links = " · ".join(f"[{l}]({u})" for l, u in (("Repository", repo), ("Live demo", demo)) if u) or "_Repository link to be added_"
+    return f"> ### {name}\n> {desc}\n>\n> **Built with:** {tech}<br>\n> **Status:** {status}\n>\n> {links}\n"
+
+def connect(c):
+    out = []
+    for k, v in c["links"].items():
+        if v:
+            url = "mailto:" + v if k == "Email" and not v.startswith("mailto:") else v
+            icon = {"LinkedIn": "linkedin", "Email": "gmail"}.get(k)
+            out.append(f'<a href="{escape(url)}">' + (f'<img src="https://skillicons.dev/icons?i={icon}" width="40" alt="{k}" />' if icon else f"<b>{k}</b>") + "</a>")
+        else:
+            out.append(f"[{k}]")
+    return '<p align="center">\n' + "\n&nbsp;&nbsp;\n".join(out) + "\n</p>"
+
+def img(path, alt):
+    return f'<img src="{path}" width="100%" alt="{escape(alt)}" />'
+
+def readme(c):
+    about = "\n".join(f"| **{k}** | {v} |" for k, v in c["about"].items())
+    learn = "\n".join(f"- **{k}:** {v}" for k, v in c["learning_notes"].items())
+    return f'''{img("assets/hero.svg", c["name"] + ", " + c["role"] + ". " + c["tagline"])}
+
+{connect(c)}
+
+<p align="center"><a href="#featured-projects">Projects</a> &nbsp;|&nbsp; <a href="#stack">Stack</a> &nbsp;|&nbsp; <a href="#activity">Activity</a> &nbsp;|&nbsp; <a href="#connect">Connect</a></p>
+
+{img("assets/terminal.svg", "Terminal: developer and problem solver, building projects and learning. Interests: web, backend, AI, automation, open source.")}
+
+## About me
+
+{c["intro"]}
+
+| | |
+|---|---|
+{about}
+
+## Featured projects
+
+{chr(10).join(project(p) for p in c["projects"])}
+## Stack
+
+{stack(c)}
+## Currently learning
+
+{learn}
+
+## Activity
+
+{img("assets/generated/stats.svg", "GitHub statistics: commits, pull requests, issues, repositories, streaks and languages")}
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/generated/snake-dark.svg" />
+  {img("assets/generated/snake.svg", "Animated GitHub contribution graph")}
+</picture>
+
+### Recent public activity
+
+<!--ACTIVITY:START-->
+_Appears after the first workflow run._
+<!--ACTIVITY:END-->
+
+## Connect
+
+Have a problem worth solving or a project to build together? Say hello.
+
+{connect(c)}
+'''
+
+if __name__ == "__main__":
+    GEN.mkdir(parents=True, exist_ok=True)
+    (ASSETS / "hero.svg").write_text(hero(CONFIG))
+    (ASSETS / "terminal.svg").write_text(terminal())
+    for f in ("stats", "snake", "snake-dark"):
+        p = GEN / f"{f}.svg"
+        if not p.exists(): p.write_text(waiting("Run the Update profile workflow to fill this"))
+    Path("README.md").write_text(readme(CONFIG))

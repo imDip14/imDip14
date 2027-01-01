@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 120" role="img" aria-label="Run the Update profile workflow to fill this">
+<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" x2="720"><stop stop-color="#3B82F6"/><stop offset=".55" stop-color="#8B5CF6"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs>
+<style>text{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fill:#E6EDF7}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:20px}.d{fill:#8B96AD}.c{fill:#22D3EE}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.alt{display:none}}</style>
+<rect width="720" height="120" rx="18" fill="#0B1020"/><text class="m d" x="360" y="66" text-anchor="middle">Run the Update profile workflow to fill this</text></svg>

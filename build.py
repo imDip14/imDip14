@@ -55,16 +55,14 @@ CONFIG = {
     ],
 
     "learning": [
-        "cpp",
-        "html",
-        "css",
+        "react",
+        "nextjs",
+        "python",
         "js"
     ],
 
     "learning_notes": {
-        "Studying": "C++ Fundamentals & Programming Logic",
-        "Web Development": "HTML, CSS, JavaScript → React",
-        "Next Steps": "Python, Data Structures & Algorithms",
+        "Web Development": "REACT, NEXTJS, HTML, PHP, PYTHON, CSS, JavaScript",
         "Exploring": (
             "Backend Engineering, AI/ML, Cybersecurity, "
             "Automation & Robotics"
@@ -73,14 +71,46 @@ CONFIG = {
 
     # Add actual repository URLs when your projects are published.
     # Avoid presenting planned projects as completed projects.
-    "projects": [],
+    "projects": [
+    (
+        "RentMate — Rental Management Platform",
+        """- Developed a full-stack rental management platform using Django, enabling landlords and tenants to manage properties, payments, and maintenance requests.
+- Implemented property listing and search functionality with OpenStreetMap API integration for location-based discovery.
+- Built tenant and landlord dashboards backed by MySQL for everyday property management workflows.
+- Designed automated rent tracking, invoicing, and maintenance request workflows to streamline landlord-tenant operations.""",
+        "Django · Tailwind CSS · MySQL · OpenStreetMap API",
+        "",
+        "",
+        "Completed"
+    ),
+    (
+        "TogglePilot — WordPress Plugin Manager",
+        """- Built a custom WordPress admin-bar interface for instantly activating and deactivating extensions.
+- Implemented real-time AJAX-based extension switching without requiring users to visit the Plugins page.
+- Developed a Troubleshooting Mode that temporarily disables selected extensions and restores their exact previous state.
+- Designed client-side search and grouping to quickly locate active and inactive extensions.""",
+        "WordPress · PHP · JavaScript · AJAX · WordPress REST/Admin APIs · CSS",
+        "",
+        "",
+        "Completed"
+    ),
+    (
+        "WP Support Monitor — WordPress Support Forum Tracker",
+        """- Built a Chrome Extension (Manifest V3) to monitor WordPress.org support forums in real time.
+- Implemented smart detection of pending support requests and customer replies awaiting agent response.
+- Designed a duplicate-free notification system using the Chrome Alarms and Notifications APIs.
+- Maintained a live support queue with unread tracking using persistent local storage and badge counters.""",
+        "JavaScript · Chrome Extensions · Manifest V3 · Chrome Alarms API · Chrome Notifications API",
+        "",
+        "",
+        "Completed"
+    ),
+],
 
     "links": {
-        "LinkedIn": "",
-        "Email": "",
-        "Portfolio": "",
-        "Website": "",
-        "Other": ""
+        "LinkedIn": "https://www.linkedin.com/in/dip-saha-5b87a9207/",
+        "Email": "saha.dipofficial171@gmail.com",
+        "Portfolio": "https://dipsaha.vercel.app/",
     }
 }
 

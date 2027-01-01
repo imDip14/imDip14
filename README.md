@@ -28,51 +28,9 @@ I'm a tech support professional at Themeum, working with WordPress products and 
 
 ## Featured projects
 
-<details>
-<summary><b>RentMate — Rental Management Platform</b> &nbsp;<sub>Completed</sub></summary>
-<br>
-
-- Developed a full-stack rental management platform using Django, enabling landlords and tenants to manage properties, payments, and maintenance requests.
-- Implemented property listing and search functionality with OpenStreetMap API integration for location-based discovery.
-- Built tenant and landlord dashboards backed by MySQL for everyday property management workflows.
-- Designed automated rent tracking, invoicing, and maintenance request workflows to streamline landlord-tenant operations.
-
-`Django` `Tailwind CSS` `MySQL` `OpenStreetMap API`
-
-
-
-</details>
-
-<details>
-<summary><b>TogglePilot — WordPress Plugin Manager</b> &nbsp;<sub>Completed</sub></summary>
-<br>
-
-- Built a custom WordPress admin-bar interface for instantly activating and deactivating extensions.
-- Implemented real-time AJAX-based extension switching without requiring users to visit the Plugins page.
-- Developed a Troubleshooting Mode that temporarily disables selected extensions and restores their exact previous state.
-- Designed client-side search and grouping to quickly locate active and inactive extensions.
-
-`WordPress` `PHP` `JavaScript` `AJAX` `WordPress REST/Admin APIs` `CSS`
-
-
-
-</details>
-
-<details>
-<summary><b>WP Support Monitor — WordPress Support Forum Tracker</b> &nbsp;<sub>Completed</sub></summary>
-<br>
-
-- Built a Chrome Extension (Manifest V3) to monitor WordPress.org support forums in real time.
-- Implemented smart detection of pending support requests and customer replies awaiting agent response.
-- Designed a duplicate-free notification system using the Chrome Alarms and Notifications APIs.
-- Maintained a live support queue with unread tracking using persistent local storage and badge counters.
-
-`JavaScript` `Chrome Extensions` `Manifest V3` `Chrome Alarms API` `Chrome Notifications API`
-
-
-
-</details>
-
+<img src="assets/card-rentmate.svg" width="405" alt="RentMate — Rental Management Platform: Developed a full-stack rental management platform using Django, enabling landlords and tenants to manage properties, payments, and maintenance requests." />
+<img src="assets/card-togglepilot.svg" width="405" alt="TogglePilot — WordPress Plugin Manager: Built a custom WordPress admin-bar interface for instantly activating and deactivating extensions." />
+<img src="assets/card-wp-support-monitor.svg" width="405" alt="WP Support Monitor — WordPress Support Forum Tracker: Built a Chrome Extension (Manifest V3) to monitor WordPress.org support forums in real time." />
 ## Stack
 
 ### Currently learning

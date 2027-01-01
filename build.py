@@ -246,25 +246,38 @@ def stack(c):
     return "\n".join(out)
 
 def project(p):
+    import re, textwrap
     name, desc, tech, repo, demo, status = p
-    bullets = "\n".join("- " + line.strip().lstrip("-• ")
-                        for line in desc.splitlines() if line.strip())
-    chips = " ".join(f"`{t.strip()}`"
-                     for t in tech.replace("·", ",").split(",") if t.strip())
-    links = " · ".join(f"[{label}]({url})"
-                       for label, url in (("View code", repo), ("Live demo", demo)) if url)
-    return f"""<details>
-<summary><b>{escape(name)}</b> &nbsp;<sub>{escape(status)}</sub></summary>
-<br>
+    title, _, sub = name.partition(" — ")
+    first = next((l.strip().lstrip("-• ") for l in desc.splitlines() if l.strip()), "")
+    def text(x, y, s, size, fill="#E6EDF7", extra=""):
+        return f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" {extra}>{escape(s)}</text>'
+    body = text(24, 52, title, 26, extra='font-weight="800"') + text(24, 78, sub, 14, "#22D3EE")
+    for i, line in enumerate(textwrap.wrap(first, 46, max_lines=4, placeholder=" ...")):
+        body += text(24, 116 + i * 23, line, 15, "#A9B4C9")
+    x, y = 24, 214
+    for t in [t.strip() for t in tech.replace("·", ",").split(",") if t.strip()]:
+        w = int(len(t) * 7.2) + 20
+        if x + w > 376:
+            x, y = 24, y + 32
+        if y > 246:
+            break
+        body += f'<rect x="{x}" y="{y}" width="{w}" height="24" rx="12" fill="#1B2340"/>' + text(x + w / 2, y + 16, t, 12, extra='text-anchor="middle"')
+        x += w + 8
+    body += '<circle cx="28" cy="298" r="4" fill="#22D3EE"/>' + text(40, 303, status, 13, "#A9B4C9")
+    if repo or demo:
+        body += text(376, 303, "View project", 13, "#60A5FA", 'text-anchor="end" font-weight="700"')
+    card = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 324" font-family="{escape(SANS)}">'
+            '<defs><linearGradient id="g"><stop stop-color="#3B82F6"/><stop offset=".5" stop-color="#8B5CF6"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs>'
+            '<rect x="1.5" y="1.5" width="397" height="321" rx="18" fill="#0B1020" stroke="url(#g)" stroke-width="2"/>'
+            f'{body}</svg>')
+    path = ASSETS / ("card-" + re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-") + ".svg")
+    path.write_text(card, encoding="utf-8")
+    img_tag = f'<img src="{path.as_posix()}" width="405" alt="{escape(name)}: {escape(first)}" />'
+    url = repo or demo
+    return f'<a href="{escape(url)}">{img_tag}</a>' if url else img_tag
 
-{bullets}
-
-{chips}
-
-{links}
-
-</details>
-"""
+    
 def connect(c):
     out = []
     for k, v in c["links"].items():
